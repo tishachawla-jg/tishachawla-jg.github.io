@@ -57,6 +57,22 @@
   });
 })();
 
+/* Live issue status, same idea as PRs: [data-issue="owner/repo#123"]. */
+(function () {
+  var nodes = document.querySelectorAll('[data-issue]');
+  if (!nodes.length || !window.fetch) return;
+
+  nodes.forEach(function (el) {
+    var ref = el.getAttribute('data-issue').split('#');
+    fetch('https://api.github.com/repos/' + ref[0] + '/issues/' + ref[1])
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (d) {
+        el.textContent = d.state === 'open' ? 'Open' : (d.state_reason === 'completed' ? 'Resolved' : 'Closed');
+      })
+      .catch(function () { /* rate-limited or offline: keep the static status */ });
+  });
+})();
+
 /* Footer year. */
 (function () {
   var y = document.getElementById('year');
