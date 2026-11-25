@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Open Source &middot; Tisha Chawla</title>
+<meta name="description" content="Open-source projects Tisha Chawla maintains, and a running log of her upstream contributions to RL, TokenOps and LLM infrastructure." />
+<link rel="canonical" href="https://tishachawla.com/open-source/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Open Source &middot; Tisha Chawla" />
+<meta property="og:description" content="Projects I maintain and a running log of my upstream contributions." />
+<meta property="og:url" content="https://tishachawla.com/open-source/" />
+<meta property="og:image" content="https://tishachawla.com/profile.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="../profile.png" />
+<link rel="stylesheet" href="../assets/style.css" />
+<script>
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('theme'); } catch (e) {}
+    var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="home" href="../">Tisha Chawla</a>
+    <div class="nav-links">
+      <a href="../#building">Building</a>
+      <a href="../talks/">Talks</a>
+      <a href="./" aria-current="page">Open Source</a>
+      <a href="../research/">Research</a>
+      <a href="../writing/">Writing</a>
+      <a href="../#contact">Contact</a>
+    </div>
+    <button class="tog" type="button" aria-label="Toggle theme">&#9789;</button>
+  </div>
+</nav>
+
+<main id="main">
+<div class="wrap">
+
+  <header class="hero">
+    <h1>Open Source</h1>
+    <p>I build agent infrastructure in the open, and I contribute upstream to the projects it stands on: RL training, token and cost tooling, and LLM evaluation. This page is the running log, with every PR linked and its status pulled live from GitHub.</p>
+    <div class="social">
+      <a href="https://github.com/tishachawla-jg">GitHub</a>
+      <a href="https://github.com/theagentplane">The Agent Plane</a>
+      <a href="https://github.com/pulls?q=is%3Apr+author%3Atishachawla-jg">All my PRs</a>
+    </div>
+  </header>
+
+  <section class="sec">
+    <h2>Maintaining</h2>
+    <p class="lede">Projects I co-created and maintain under <a href="https://github.com/theagentplane">The Agent Plane</a>. Ideas and first-time contributors are welcome.</p>
+    <ul class="list">
+      <li>
+        <a class="it-title" href="https://github.com/theagentplane/tokenops">TokenOps</a>
+        <div class="it-meta"><span data-repo="theagentplane/tokenops">84 &#9733;</span><span>Python</span><span>Maintainer</span></div>
+        <p class="it-desc">Run-aware token governance for multi-agent systems: one budget across a whole workflow rather than per call. Introduced at AI Engineer World's Fair 2026 and featured in Microsoft's Command Line.</p>
+        <div class="it-links">
+          <a href="https://github.com/theagentplane/tokenops/issues/208">&#127877; I wish TokenOps had&hellip;</a>
+          <a href="https://github.com/theagentplane/tokenops/issues">Open issues</a>
+          <a href="https://github.com/theagentplane/tokenops/discussions">Discussions</a>
+        </div>
+      </li>
+      <li>
+        <a class="it-title" href="https://github.com/theagentplane/chronicle">Chronicle</a>
+        <div class="it-meta"><span data-repo="theagentplane/chronicle">26 &#9733;</span><span>Python</span><span>Maintainer</span></div>
+        <p class="it-desc">Record-and-replay for agent decision graphs. Turns a production failure into a committed regression test.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2>Upstream contributions</h2>
+    <p class="lede">Pull requests to projects I don't maintain, newest first. Status tags refresh from GitHub when the page loads.</p>
+    <ul class="list">
+      <li>
+        <a class="it-title" href="https://github.com/BerriAI/litellm/issues/54442">LiteLLM: keep tool calls and their results together when trimming context</a>
+        <div class="it-meta"><span class="tag">In progress</span><span>BerriAI/litellm</span><span>Issue #54442</span><span>Nov 2026</span></div>
+        <p class="it-desc"><code>trim_messages()</code> could drop an assistant tool call but keep its tool result, which providers reject. The fix trims a call and its results as one unit.</p>
+      </li>
+      <li>
+        <a class="it-title" href="https://github.com/tensorchord/Awesome-LLMOps/pull/795">Awesome-LLMOps: add TokenOps</a>
+        <div class="it-meta"><span class="tag" data-pr="tensorchord/Awesome-LLMOps#795">Open</span><span>tensorchord/Awesome-LLMOps</span><span>PR #795</span><span>Sep 2026</span></div>
+      </li>
+      <li>
+        <a class="it-title" href="https://github.com/open-telemetry/semantic-conventions-genai/pull/479">OpenTelemetry GenAI: client metrics for the Groq reference scenario</a>
+        <div class="it-meta"><span class="tag" data-pr="open-telemetry/semantic-conventions-genai#479">Merged</span><span>open-telemetry/semantic-conventions-genai</span><span>PR #479</span><span>Sep 2026</span></div>
+        <p class="it-desc">Added GenAI client token and duration metrics to the Groq reference scenario in the OpenTelemetry semantic conventions.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2>One repo a day</h2>
+    <p class="lede">A week of first contributions across RL, TokenOps and reasoning, one repository a day. Each row links its PR above once it is open.</p>
+    <ul class="list">
+      <li><span class="it-title">Day 1 &middot; BerriAI/litellm</span><div class="it-meta"><span class="tag">In progress</span><span>TokenOps</span></div></li>
+      <li><span class="it-title">Day 2 &middot; langfuse/langfuse</span><div class="it-meta"><span>TokenOps &middot; observability</span></div></li>
+      <li><span class="it-title">Day 3 &middot; Farama-Foundation/Gymnasium</span><div class="it-meta"><span>RL</span></div></li>
+      <li><span class="it-title">Day 4 &middot; DLR-RM/stable-baselines3</span><div class="it-meta"><span>RL</span></div></li>
+      <li><span class="it-title">Day 5 &middot; EleutherAI/lm-evaluation-harness</span><div class="it-meta"><span>Reasoning evals</span></div></li>
+      <li><span class="it-title">Day 6 &middot; huggingface/trl</span><div class="it-meta"><span>RL for LLMs</span></div></li>
+      <li><span class="it-title">Day 7 &middot; microsoft/LLMLingua or huggingface/open-r1</span><div class="it-meta"><span>Token compression &middot; reasoning</span></div></li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../talks/">Talks</a></li>
+          <li><a href="./">Open Source</a></li>
+          <li><a href="../research/">Research</a></li>
+          <li><a href="../writing/">Writing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projects</h4>
+        <ul>
+          <li><a href="https://github.com/theagentplane/tokenops">TokenOps</a></li>
+          <li><a href="https://github.com/theagentplane/chronicle">Chronicle</a></li>
+          <li><a href="https://github.com/theagentplane">The Agent Plane</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Writing</h4>
+        <ul>
+          <li><a href="https://dev.to/tisha">DEV Community</a></li>
+          <li><a href="https://tishachawla.substack.com/">Off Script</a></li>
+          <li><a href="https://scholar.google.com/citations?user=1RlfxgwAAAAJ&amp;hl=en">Google Scholar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://github.com/tishachawla-jg">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tisha-chawla/">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@tisha_talks_tech">YouTube</a></li>
+          <li><a href="https://calendly.com/tishachawla5/tisha-chawla">Book a time</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-base">&copy; <span id="year">2026</span> Tisha Chawla. Built and maintained by me.</p>
+  </div>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

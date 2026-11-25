@@ -39,6 +39,24 @@
   });
 })();
 
+/* Live PR status on the Open Source page.
+   Each [data-pr="owner/repo#123"] tag ships with a hardcoded status, so the
+   page is correct with JS off and merely goes stale. This refreshes it. */
+(function () {
+  var nodes = document.querySelectorAll('[data-pr]');
+  if (!nodes.length || !window.fetch) return;
+
+  nodes.forEach(function (el) {
+    var ref = el.getAttribute('data-pr').split('#');
+    fetch('https://api.github.com/repos/' + ref[0] + '/pulls/' + ref[1])
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (d) {
+        el.textContent = d.merged_at ? 'Merged' : (d.state === 'open' ? (d.draft ? 'Draft' : 'Open') : 'Closed');
+      })
+      .catch(function () { /* rate-limited or offline: keep the static status */ });
+  });
+})();
+
 /* Footer year. */
 (function () {
   var y = document.getElementById('year');
