@@ -12,14 +12,15 @@
 <meta property="og:url" content="https://tishachawla.com/research/" />
 <meta property="og:image" content="https://tishachawla.com/profile.jpg" />
 <meta name="twitter:card" content="summary" />
+<meta name="theme-color" content="#0a0a0c" />
 <link rel="icon" href="../favicon.png" />
+<link rel="preload" href="../assets/font/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../assets/style.css" />
 <script>
   (function () {
     var s = null;
     try { s = localStorage.getItem('theme'); } catch (e) {}
-    var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+    document.documentElement.setAttribute('data-theme', s === 'light' ? 'light' : 'dark');
   })();
 </script>
 </head>
@@ -34,11 +35,13 @@
       <a href="../talks/">Talks</a>
       <a href="./" aria-current="page">Research</a>
       <a href="../writing/">Writing</a>
-      <a href="../open-source/">Open Source</a>
       <a href="../life/">Life</a>
       <a href="../#contact">Contact</a>
     </div>
-    <button class="tog" type="button" aria-label="Toggle theme">&#9789;</button>
+    <div class="nav-end">
+      <button class="kbtn" type="button" data-pal aria-label="Open command palette">&#8984;K</button>
+      <button class="tog" type="button" aria-label="Toggle theme">&#9788;</button>
+    </div>
   </div>
 </nav>
 
@@ -59,7 +62,7 @@
   </header>
 
   <section class="sec">
-    <h2>Current work</h2>
+    <h2 data-n="01">Current work</h2>
     <p class="lede">At MPI-SWS I work on <strong>creative facility in language models</strong>: what it takes for a model to do creative work with a person rather than for one.</p>
     <ul class="list">
       <li>
@@ -74,7 +77,7 @@
   </section>
 
   <section class="sec">
-    <h2>Citations</h2>
+    <h2 data-n="02">Citations</h2>
     <figure class="chart">
       <svg viewBox="0 0 320 146" role="img" aria-label="Citations per year: 2024 17, 2025 91, 2026 112">
         <rect class="bar-bg" x="20" y="20" width="76" height="100" rx="3" />
@@ -95,7 +98,7 @@
   </section>
 
   <section class="sec">
-    <h2>Journal articles</h2>
+    <h2 data-n="03">Journal articles</h2>
     <ul class="list">
       <li>
         <span class="it-title">Social media-based diagnostic paradigm for affective pattern analysis using deep learning</span>
@@ -117,7 +120,7 @@
   </section>
 
   <section class="sec">
-    <h2>Conference and workshop papers</h2>
+    <h2 data-n="04">Conference and workshop papers</h2>
     <ul class="list">
       <li>
         <a class="it-title" href="https://aclanthology.org/2026.realm-1.71/">Chronicle: Cut-point replay for regression testing of LLM agents</a>
@@ -166,17 +169,6 @@
   <div class="wrap">
     <div class="foot-cols">
       <div>
-        <h4>Site</h4>
-        <ul>
-          <li><a href="../">Home</a></li>
-          <li><a href="../talks/">Talks</a></li>
-          <li><a href="../open-source/">Open Source</a></li>
-          <li><a href="./">Research</a></li>
-          <li><a href="../writing/">Writing</a></li>
-          <li><a href="../life/">Life</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Projects</h4>
         <ul>
           <li><a href="https://github.com/theagentplane/tokenops">TokenOps</a></li>
@@ -185,19 +177,20 @@
         </ul>
       </div>
       <div>
-        <h4>Writing</h4>
-        <ul>
-          <li><a href="https://dev.to/tisha">DEV Community</a></li>
-          <li><a href="https://tishachawla.substack.com/">Off Script</a></li>
-          <li><a href="https://scholar.google.com/citations?user=1RlfxgwAAAAJ&amp;hl=en">Google Scholar</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Elsewhere</h4>
         <ul>
           <li><a href="https://github.com/tishachawla-jg">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/tisha-chawla/">LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=1RlfxgwAAAAJ&amp;hl=en">Google Scholar</a></li>
+          <li><a href="https://dev.to/tisha">DEV Community</a></li>
+          <li><a href="https://tishachawla.substack.com/">Off Script</a></li>
           <li><a href="https://www.youtube.com/@tisha_talks_tech">YouTube</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:tishachawla5@gmail.com">tishachawla5@gmail.com</a></li>
           <li><a href="https://calendly.com/tishachawla5/tisha-chawla">Book a time</a></li>
         </ul>
       </div>
@@ -205,6 +198,13 @@
     <p class="foot-base">&copy; <span id="year">2026</span> Tisha Chawla. Built and maintained by me.</p>
   </div>
 </footer>
+
+<div class="pal-wrap" id="pal" role="dialog" aria-modal="true" aria-label="Go to">
+  <div class="pal">
+    <input type="text" id="pal-q" placeholder="Jump to a page, talk, or project" autocomplete="off" spellcheck="false" />
+    <ul id="pal-list" role="listbox" aria-label="Results"></ul>
+  </div>
+</div>
 
 <script src="../assets/main.js"></script>
 </body>

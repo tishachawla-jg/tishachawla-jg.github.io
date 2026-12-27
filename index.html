@@ -12,14 +12,15 @@
 <meta property="og:url" content="https://tishachawla.com/" />
 <meta property="og:image" content="https://tishachawla.com/profile.jpg" />
 <meta name="twitter:card" content="summary" />
+<meta name="theme-color" content="#0a0a0c" />
 <link rel="icon" href="favicon.png" />
+<link rel="preload" href="assets/font/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="assets/style.css" />
 <script>
   (function () {
     var s = null;
     try { s = localStorage.getItem('theme'); } catch (e) {}
-    var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+    document.documentElement.setAttribute('data-theme', s === 'light' ? 'light' : 'dark');
   })();
 </script>
 </head>
@@ -34,52 +35,111 @@
       <a href="talks/">Talks</a>
       <a href="research/">Research</a>
       <a href="writing/">Writing</a>
-      <a href="open-source/">Open Source</a>
       <a href="life/">Life</a>
       <a href="#contact">Contact</a>
     </div>
-    <button class="tog" type="button" aria-label="Toggle theme">&#9789;</button>
+    <div class="nav-end">
+      <button class="kbtn" type="button" data-pal aria-label="Open command palette">&#8984;K</button>
+      <button class="tog" type="button" aria-label="Toggle theme">&#9788;</button>
+    </div>
   </div>
 </nav>
 
 <main id="main">
+
+<section class="stage">
+  <div class="wrap">
+    <div class="hero-xl">
+      <div class="hero-head">
+        <div class="eyebrow-row">
+          <span class="live"><i></i>Open to talks</span>
+          <span class="eyebrow">MPI-SWS <b>&#9670;</b> The Agent Plane <b>&#9670;</b> ex-Microsoft</span>
+        </div>
+
+        <h1>I build the infrastructure <em>agents</em> run on, and study how models get <em>creative</em>.</h1>
+      </div>
+
+      <div class="hero-body">
+        <p class="bio">I previously built data platform infrastructure at Microsoft, in Commerce and Ecosystems: large-scale analytics, and the agent systems that run on top of it. I work in open source on agent infrastructure, as co-founder of <a href="https://github.com/theagentplane">The Agent Plane</a>.</p>
+        <p class="bio">I am now a research fellow at the <strong>Max Planck Institute for Software Systems</strong>, in the Machine Teaching Group under Adish Singla, working on creative facility in language models: human-AI collaboration through creative direction and training, and associativity in LLMs.</p>
+
+        <div class="social">
+          <a href="https://github.com/theagentplane">GitHub</a>
+          <a href="https://www.linkedin.com/in/tisha-chawla/">LinkedIn</a>
+          <a href="https://dev.to/tisha">DEV</a>
+          <a href="https://www.youtube.com/@tisha_talks_tech">YouTube</a>
+          <a href="https://tishachawla.substack.com/">Substack</a>
+          <a href="https://scholar.google.com/citations?user=1RlfxgwAAAAJ&amp;hl=en">Scholar</a>
+          <a href="mailto:tishachawla5@gmail.com">Email</a>
+        </div>
+      </div>
+
+      <div class="hero-figure">
+        <svg class="web" viewBox="0 0 470 340" role="img" aria-label="A network diagram: four systems concepts (tokens, budget, traces, replay) and four cognition concepts (creativity, language, association, teaching), both halves wired through a central node, agents.">
+          <line class="wire" x1="240" y1="24" x2="240" y2="300" stroke-dasharray="2 7" opacity="0.5" />
+
+          <g class="wires">
+            <line class="wire" x1="72" y1="72" x2="150" y2="128" />
+            <line class="wire" x1="72" y1="72" x2="58" y2="158" />
+            <line class="wire" x1="58" y1="158" x2="150" y2="128" />
+            <line class="wire" x1="58" y1="158" x2="112" y2="248" />
+            <line class="wire" x1="150" y1="128" x2="240" y2="165" />
+            <line class="wire" x1="112" y1="248" x2="240" y2="165" />
+            <line class="wire" x1="240" y1="165" x2="328" y2="142" />
+            <line class="wire" x1="240" y1="165" x2="400" y2="200" />
+            <line class="wire" x1="240" y1="165" x2="348" y2="268" />
+            <line class="wire" x1="328" y1="142" x2="372" y2="78" />
+            <line class="wire" x1="328" y1="142" x2="400" y2="200" />
+            <line class="wire" x1="400" y1="200" x2="348" y2="268" />
+          </g>
+
+          <path class="spark" style="animation-delay:0s"   d="M72,72 L150,128 L240,165 L328,142 L372,78" />
+          <path class="spark" style="animation-delay:1.6s" d="M58,158 L150,128 L240,165 L400,200" />
+          <path class="spark" style="animation-delay:3.1s" d="M112,248 L240,165 L348,268" />
+
+          <g class="n"><circle class="halo" cx="72"  cy="72"  r="13" /><circle class="node" cx="72"  cy="72"  r="4.5" /><text class="cap" x="72"  y="56"  text-anchor="middle">tokens</text></g>
+          <g class="n"><circle class="halo" cx="58"  cy="158" r="13" /><circle class="node" cx="58"  cy="158" r="4.5" /><text class="cap" x="46"  y="161" text-anchor="end">budget</text></g>
+          <g class="n"><circle class="halo" cx="150" cy="128" r="13" /><circle class="node" cx="150" cy="128" r="4.5" /><text class="cap" x="160" y="118" text-anchor="start">traces</text></g>
+          <g class="n"><circle class="halo" cx="112" cy="248" r="13" /><circle class="node" cx="112" cy="248" r="4.5" /><text class="cap" x="112" y="268" text-anchor="middle">replay</text></g>
+
+          <g class="n hub"><circle class="halo" cx="240" cy="165" r="23" /><circle class="node" cx="240" cy="165" r="7" /><text class="cap" x="240" y="197" text-anchor="middle">agents</text></g>
+
+          <g class="n"><circle class="halo" cx="372" cy="78"  r="13" /><circle class="node" cx="372" cy="78"  r="4.5" /><text class="cap" x="372" y="62"  text-anchor="middle">creativity</text></g>
+          <g class="n"><circle class="halo" cx="328" cy="142" r="13" /><circle class="node" cx="328" cy="142" r="4.5" /><text class="cap" x="326" y="127" text-anchor="middle">language</text></g>
+          <g class="n"><circle class="halo" cx="400" cy="200" r="13" /><circle class="node" cx="400" cy="200" r="4.5" /><text class="cap" x="412" y="203" text-anchor="start">association</text></g>
+          <g class="n"><circle class="halo" cx="348" cy="268" r="13" /><circle class="node" cx="348" cy="268" r="4.5" /><text class="cap" x="348" y="288" text-anchor="middle">teaching</text></g>
+
+          <text class="side" x="100" y="320" text-anchor="middle">Systems</text>
+          <text class="side" x="372" y="320" text-anchor="middle">Cognition</text>
+        </svg>
+        <div class="fig-foot">
+          <img class="portrait" src="profile.jpg" alt="Tisha Chawla" width="64" height="64" />
+          <span>What I work on,<br />and how it connects</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-in">
+      <div><span class="n">224</span><span class="l">Citations</span></div>
+      <div><span class="n">13</span><span class="l">Publications</span></div>
+      <div><span class="n" data-stars="theagentplane/tokenops,theagentplane/chronicle">112</span><span class="l">GitHub stars</span></div>
+      <div><span class="n">5</span><span class="l">h-index</span></div>
+    </div>
+  </div>
+</section>
+
 <div class="wrap">
 
-  <header class="hero">
-    <div class="hero-top">
-      <div>
-        <h1>Hi, I'm Tisha.</h1>
-        <p>I previously built data platform infrastructure at Microsoft, in Commerce and Ecosystems: large-scale analytics, and the agent systems that run on top of it. I work in open source on agent infrastructure, as co-founder of <a href="https://github.com/theagentplane">The Agent Plane</a>.</p>
-        <p>I am now a research fellow at the <strong>Max Planck Institute for Software Systems</strong>, in the Machine Teaching Group under Adish Singla, working on creative facility in language models: human-AI collaboration through creative direction and training, and associativity in LLMs.</p>
-      </div>
-      <img class="avatar" src="profile.jpg" alt="Tisha Chawla" width="116" height="116" />
-    </div>
-
-    <p class="highlights">
-      <span>Co-founder, The Agent Plane</span>
-      <span>Research Fellow, MPI-SWS</span>
-      <span>Previously Microsoft</span>
-      <span>O'Reilly author, forthcoming</span>
-    </p>
-
-    <div class="social">
-      <a href="https://github.com/theagentplane">GitHub</a>
-      <a href="https://www.linkedin.com/in/tisha-chawla/">LinkedIn</a>
-      <a href="https://dev.to/tisha">DEV</a>
-      <a href="https://www.youtube.com/@tisha_talks_tech">YouTube</a>
-      <a href="https://tishachawla.substack.com/">Substack</a>
-      <a href="https://scholar.google.com/citations?user=1RlfxgwAAAAJ&amp;hl=en">Scholar</a>
-      <a href="mailto:tishachawla5@gmail.com">Email</a>
-    </div>
-  </header>
-
   <section class="sec" id="building">
-    <h2>Building</h2>
-    <p class="lede">Open-source infrastructure for running agents reliably, co-created and built in the open under <a href="https://github.com/theagentplane">The Agent Plane</a>.</p>
+    <h2 data-n="01">Building</h2>
     <ul class="list">
       <li>
         <a class="it-title" href="https://github.com/theagentplane/tokenops">TokenOps</a>
-        <div class="it-meta"><span data-repo="theagentplane/tokenops">50 &#9733;</span><span>Python</span><span>pip install agent-tokenops</span></div>
+        <div class="it-meta"><span data-repo="theagentplane/tokenops">86 &#9733;</span><span>Python</span><span>pip install agent-tokenops</span></div>
         <p class="it-desc">Run-aware token governance for multi-agent systems. Enforces one budget across a whole workflow rather than per call, so a runaway agent stops before the invoice arrives.</p>
         <div class="it-links">
           <a href="https://commandline.microsoft.com/tokenops-real-time-run-scoped-cost-control-ai-agents/">Featured in Microsoft's Command Line</a>
@@ -89,14 +149,25 @@
       </li>
       <li>
         <a class="it-title" href="https://github.com/theagentplane/chronicle">Chronicle</a>
-        <div class="it-meta"><span data-repo="theagentplane/chronicle">20 &#9733;</span><span>Python</span></div>
+        <div class="it-meta"><span data-repo="theagentplane/chronicle">26 &#9733;</span><span>Python</span></div>
         <p class="it-desc">Record-and-replay for agent decision graphs. Turns a production agent failure into a committed regression test, then re-runs your fix without live model calls.</p>
+      </li>
+    </ul>
+    <h3 class="grp">Upstream</h3>
+    <ul class="list">
+      <li>
+        <a class="it-title" href="https://github.com/open-telemetry/semantic-conventions-genai/pull/479">OpenTelemetry GenAI: client metrics for the Groq reference scenario</a>
+        <div class="it-meta"><span class="tag" data-pr="open-telemetry/semantic-conventions-genai#479">Merged</span><span>open-telemetry/semantic-conventions-genai</span><span>Aug 2026</span></div>
+      </li>
+      <li>
+        <a class="it-title" href="https://github.com/BerriAI/litellm/pull/54694">LiteLLM: keep tool calls and their results together when trimming context</a>
+        <div class="it-meta"><span class="tag" data-pr="BerriAI/litellm#54694">Open</span><span>BerriAI/litellm</span><span>Nov 2026</span></div>
       </li>
     </ul>
   </section>
 
   <section class="sec" id="talks">
-    <h2>Talks</h2>
+    <h2 data-n="02">Talks</h2>
     <p class="lede">I speak about agent reliability, cost, and reproducibility at engineering conferences and inside Microsoft.</p>
     <ul class="list">
       <li>
@@ -124,30 +195,8 @@
   </section>
 
   <section class="sec" id="research">
-    <h2>Research</h2>
+    <h2 data-n="03">Research</h2>
     <p class="lede">Peer-reviewed applied machine learning and network measurement, co-authored with collaborators at NUS, UNSW, RIT, VIT and Deakin.</p>
-    <div class="stats">
-      <div class="stat"><span class="n">224</span><span class="l">citations</span></div>
-      <div class="stat"><span class="n">13</span><span class="l">publications</span></div>
-      <div class="stat"><span class="n">5</span><span class="l">h-index</span></div>
-    </div>
-    <figure class="chart">
-      <svg viewBox="0 0 320 146" role="img" aria-label="Citations per year: 2024 17, 2025 91, 2026 112">
-        <rect class="bar-bg" x="20" y="20" width="76" height="100" rx="3" />
-        <rect class="bar" x="20" y="104.8" width="76" height="15.2" rx="3" />
-        <text class="val" x="58" y="97.8" text-anchor="middle">17</text>
-        <text class="lbl" x="58" y="137" text-anchor="middle">2024</text>
-        <rect class="bar-bg" x="120" y="20" width="76" height="100" rx="3" />
-        <rect class="bar" x="120" y="38.8" width="76" height="81.2" rx="3" />
-        <text class="val" x="158" y="31.8" text-anchor="middle">91</text>
-        <text class="lbl" x="158" y="137" text-anchor="middle">2025</text>
-        <rect class="bar-bg" x="220" y="20" width="76" height="100" rx="3" />
-        <rect class="bar" x="220" y="20.0" width="76" height="100.0" rx="3" />
-        <text class="val" x="258" y="13.0" text-anchor="middle">112</text>
-        <text class="lbl" x="258" y="137" text-anchor="middle">2026</text>
-      </svg>
-      <figcaption>Citations per year, via Google Scholar.</figcaption>
-    </figure>
     <ul class="list">
       <li>
         <a class="it-title" href="https://aclanthology.org/2026.realm-1.71/">Chronicle: Cut-point replay for regression testing of LLM agents</a>
@@ -170,7 +219,7 @@
   </section>
 
   <section class="sec" id="writing">
-    <h2>Writing</h2>
+    <h2 data-n="04">Writing</h2>
     <p class="lede">Long-form on the hard parts of agent engineering: memory, cost, reproducibility, and structure.</p>
     <ul class="list">
       <li>
@@ -190,7 +239,7 @@
   </section>
 
   <section class="sec" id="awards">
-    <h2>Awards</h2>
+    <h2 data-n="05">Awards</h2>
     <ul class="list">
       <li>
         <span class="it-title">EC Excellence Award</span>
@@ -211,9 +260,6 @@
     </ul>
   </section>
 
-</div>
-
-<div class="wrap">
   <section class="quote">
     <blockquote>In the world's broad field of battle,
   In the bivouac of Life,
@@ -221,11 +267,9 @@ Be not like dumb, driven cattle!
   Be a hero in the strife!</blockquote>
     <cite>Henry Wadsworth Longfellow, &ldquo;A Psalm of Life&rdquo; (1838)</cite>
   </section>
-</div>
 
-<div class="wrap">
   <section class="sec" id="contact">
-    <h2>Contact</h2>
+    <h2 data-n="06">Contact</h2>
     <p class="lede">Speaking invitations, collaborations, or just to say hi. Email is the surest way to reach me, or book a time directly.</p>
     <div class="social">
       <a href="mailto:tishachawla5@gmail.com">tishachawla5@gmail.com</a>
@@ -233,23 +277,13 @@ Be not like dumb, driven cattle!
       <a href="https://www.linkedin.com/in/tisha-chawla/">LinkedIn</a>
     </div>
   </section>
+
 </div>
 </main>
 
 <footer class="foot">
   <div class="wrap">
     <div class="foot-cols">
-      <div>
-        <h4>Site</h4>
-        <ul>
-          <li><a href="talks/">Talks</a></li>
-          <li><a href="open-source/">Open Source</a></li>
-          <li><a href="research/">Research</a></li>
-          <li><a href="writing/">Writing</a></li>
-          <li><a href="life/">Life</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
       <div>
         <h4>Projects</h4>
         <ul>
@@ -259,26 +293,34 @@ Be not like dumb, driven cattle!
         </ul>
       </div>
       <div>
-        <h4>Writing</h4>
-        <ul>
-          <li><a href="https://dev.to/tisha">DEV Community</a></li>
-          <li><a href="https://tishachawla.substack.com/">Off Script</a></li>
-          <li><a href="https://scholar.google.com/citations?user=1RlfxgwAAAAJ&amp;hl=en">Google Scholar</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Elsewhere</h4>
         <ul>
           <li><a href="https://github.com/tishachawla-jg">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/tisha-chawla/">LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=1RlfxgwAAAAJ&amp;hl=en">Google Scholar</a></li>
+          <li><a href="https://dev.to/tisha">DEV Community</a></li>
+          <li><a href="https://tishachawla.substack.com/">Off Script</a></li>
           <li><a href="https://www.youtube.com/@tisha_talks_tech">YouTube</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:tishachawla5@gmail.com">tishachawla5@gmail.com</a></li>
           <li><a href="https://calendly.com/tishachawla5/tisha-chawla">Book a time</a></li>
         </ul>
       </div>
     </div>
-    <p class="foot-base">&copy; <span id="year">2026</span> Tisha Chawla. Built and maintained by me.</p>
+    <p class="foot-base">&copy; <span id="year">2026</span> Tisha Chawla &#9670; Built and maintained by me</p>
   </div>
 </footer>
+
+<div class="pal-wrap" id="pal" role="dialog" aria-modal="true" aria-label="Go to">
+  <div class="pal">
+    <input type="text" id="pal-q" placeholder="Jump to a page, talk, or project" autocomplete="off" spellcheck="false" />
+    <ul id="pal-list" role="listbox" aria-label="Results"></ul>
+  </div>
+</div>
 
 <script src="assets/main.js"></script>
 </body>
