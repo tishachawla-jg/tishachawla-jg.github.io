@@ -112,7 +112,6 @@
     { t: 'Talks',                    k: 'Page',    u: '/talks/' },
     { t: 'Research and publications', k: 'Page',   u: '/research/' },
     { t: 'Writing',                  k: 'Page',    u: '/writing/' },
-    { t: 'Life',                     k: 'Page',    u: '/life/' },
     { t: 'TokenOps',                 k: 'Project', u: 'https://github.com/theagentplane/tokenops' },
     { t: 'Chronicle',                k: 'Project', u: 'https://github.com/theagentplane/chronicle' },
     { t: 'The Agent Plane',          k: 'Project', u: 'https://github.com/theagentplane' },

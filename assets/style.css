@@ -432,17 +432,6 @@ figure.shot figcaption {
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim);
 }
 
-/* ---------- photo grid ---------- */
-
-.photos { column-count: 3; column-gap: 12px; margin-top: 8px; }
-.photos img {
-  width: 100%; height: auto; display: block; margin: 0 0 12px;
-  break-inside: avoid; border-radius: 10px; border: 1px solid var(--rule);
-  background: var(--bg-alt); transition: transform .35s cubic-bezier(.4,.1,.2,1), border-color .35s;
-}
-.photos img:hover { transform: scale(1.015); border-color: var(--accent-ln); }
-@media (max-width: 760px) { .photos { column-count: 2; column-gap: 8px; } .photos img { margin-bottom: 8px; } }
-
 /* ---------- command palette ---------- */
 
 .pal-wrap {
